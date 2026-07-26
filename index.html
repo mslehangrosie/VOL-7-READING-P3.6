@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ms Lê Hằng English - IELTS Reading Mock Test</title>
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* ==================== BASIC SETUP & THEME ==================== */
+    :root {
+      --primary-pink: #ff6b8b;
+      --pastel-pink-bg: #fff0f5;
+      --accent-purple: #8854c0;
+      --accent-yellow: #fdcb6e;
+      --accent-teal: #00c9a7;
+      --correct-green: #00d26a;
+      --wrong-red: #ff4757;
+      --text-dark: #2d3436;
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --highlight-bg: #d8b4fe;
+      --highlight-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* Dynamic Animated Gradient + Floating Emoji Pattern Background */
+      background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Pattern Overlay using Data SVG with floating teeth & water emojis */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 100 100"><text x="10" y="30" font-size="22">💧</text><text x="60" y="70" font-size="22">🦷</text><text x="20" y="80" font-size="20">🪥</text><text x="70" y="30" font-size="18">✨</text></svg>');
+    }
+
+    /* ==================== SELECTION HIGHLIGHT ==================== */
+    ::selection {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .user-highlight {
+      background-color: var(--highlight-bg) !important;
+      color: #fff !important;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* ==================== TOP CONTROL BAR ==================== */
+    header.top-bar {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--primary-pink);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-purple);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-title h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary-pink);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .timer-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      padding: 6px 16px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(136, 84, 192, 0.15);
+      border: 2px solid var(--accent-purple);
+    }
+
+    .timer-display {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent-purple);
+      font-family: monospace;
+      min-width: 65px;
+    }
+
+    .btn-timer {
+      background: var(--accent-purple);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 0 #5f348e;
+    }
+
+    .btn-timer:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #5f348e;
+    }
+
+    .btn-timer:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5f348e;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 260px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 14px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--accent-teal));
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-purple);
+      min-width: 40px;
+    }
+
+    /* ==================== SPLIT SCREEN CONTAINER ==================== */
+    main.split-screen {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px;
+      height: calc(100vh - 65px);
+      box-sizing: border-box;
+    }
+
+    .pane {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 24px;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 3px solid rgba(255,255,255,0.8);
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    .pane::-webkit-scrollbar {
+      width: 8px;
+    }
+    .pane::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.03);
+      border-radius: 10px;
+    }
+    .pane::-webkit-scrollbar-thumb {
+      background: var(--primary-pink);
+      border-radius: 10px;
+    }
+
+    /* ==================== PASSAGE PANE (LEFT) ==================== */
+    .passage-title-box {
+      background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+      color: white;
+      padding: 16px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(255, 107, 139, 0.3);
+    }
+
+    .passage-title-box h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .passage-title-box h2 {
+      font-size: 22px;
+      font-weight: 900;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .paragraph-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 2px solid #f0e6ff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .paragraph-card.highlight-flash {
+      border-color: var(--accent-yellow);
+      box-shadow: 0 0 20px rgba(253, 203, 110, 0.8);
+      animation: pulseHighlight 2s ease;
+    }
+
+    @keyframes pulseHighlight {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .passage-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #333;
+    }
+
+    .sentence-span {
+      transition: background-color 0.3s ease, color 0.3s ease;
+      border-radius: 4px;
+      padding: 2px 0;
+    }
+
+    .sentence-span.located-target {
+      background-color: #fef08a !important; /* Vivid yellow target highlight */
+      color: #1e1b4b !important;
+      font-weight: 700;
+      box-shadow: 0 0 8px #fef08a;
+    }
+
+    .btn-translate {
+      margin-top: 12px;
+      background: var(--pastel-pink-bg);
+      color: var(--primary-pink);
+      border: 2px dashed var(--primary-pink);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-translate:hover {
+      background: var(--primary-pink);
+      color: white;
+      border-style: solid;
+      transform: translateY(-2px);
+    }
+
+    .translation-box {
+      display: none;
+      margin-top: 12px;
+      background: #fff8fa;
+      border-left: 4px solid var(--primary-pink);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #4a5568;
+    }
+
+    /* Glossary Section */
+    .glossary-section {
+      margin-top: 30px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 3px solid var(--accent-purple);
+      box-shadow: 0 8px 20px rgba(136, 84, 192, 0.1);
+    }
+
+    .glossary-section h3 {
+      color: var(--accent-purple);
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glossary-table-wrapper {
+      max-height: 400px;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .glossary-table th {
+      background: var(--accent-purple);
+      color: white;
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      font-weight: 800;
+    }
+
+    .glossary-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .glossary-table tr:nth-child(even) {
+      background-color: #fcfaff;
+    }
+
+    .pos-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #e9d8fd;
+      color: #553c9a;
+      display: inline-block;
+    }
+
+    /* ==================== EXERCISES PANE (RIGHT) ==================== */
+    .exercise-header {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+      color: white;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .question-card:hover {
+      border-color: var(--accent-purple);
+    }
+
+    .question-num {
+      display: inline-block;
+      background: var(--accent-purple);
+      color: white;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #2d3436;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* MCQ Choices */
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 0 #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(.disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+      box-shadow: 0 5px 0 var(--accent-purple);
+    }
+
+    .option-btn.correct {
+      background: #e6f4ea !important;
+      border-color: var(--correct-green) !important;
+      color: #0d652d !important;
+      box-shadow: 0 4px 0 var(--correct-green) !important;
+    }
+
+    .option-btn.wrong {
+      background: #fce8e6 !important;
+      border-color: var(--wrong-red) !important;
+      color: #c5221f !important;
+      box-shadow: 0 4px 0 var(--wrong-red) !important;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* Dropdown / Scroll Select Style for T/F/NG & Matching */
+    .custom-select-wrapper {
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .custom-select {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      border: 2px solid var(--accent-purple);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--accent-purple);
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 4px 0 rgba(136, 84, 192, 0.2);
+    }
+
+    .custom-select.correct {
+      border-color: var(--correct-green);
+      background-color: #e6f4ea;
+      color: #0d652d;
+    }
+
+    .custom-select.wrong {
+      border-color: var(--wrong-red);
+      background-color: #fce8e6;
+      color: #c5221f;
+      animation: shake 0.4s ease;
+    }
+
+    /* Explanation Accordion Box */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      background: #fdf4ff;
+      border: 2px solid #f0abfc;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-title {
+      font-weight: 900;
+      color: #86198f;
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-item {
+      margin-bottom: 8px;
+      color: #4a044e;
+    }
+
+    .exp-item strong {
+      color: #701a75;
+    }
+
+    .btn-locate {
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      box-shadow: 0 3px 0 #581c87;
+      transition: all 0.2s ease;
+    }
+
+    .btn-locate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #581c87;
+    }
+
+    /* Submit Section */
+    .submit-container {
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 20px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent-yellow), var(--primary-pink));
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 20px;
+      font-weight: 900;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 107, 139, 0.4), 0 5px 0 #d81b60;
+      transition: all 0.2s ease;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(255, 107, 139, 0.5), 0 7px 0 #d81b60;
+    }
+
+    /* ==================== RESULT MODAL ==================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 36px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      border: 4px solid var(--primary-pink);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      font-size: 60px;
+      margin-bottom: 12px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 16px auto;
+      box-shadow: 0 8px 20px rgba(136, 84, 192, 0.3);
+    }
+
+    .score-num {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-total {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .feedback-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-purple);
+      margin-bottom: 20px;
+    }
+
+    .btn-close-modal {
+      background: var(--accent-teal);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #00967d;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP CONTROL BAR -->
+  <header class="top-bar">
+    <div class="brand-title">
+      <h1>Ms Lê Hằng English</h1>
+      <h2>IELTS READING MOCK TEST</h2>
+    </div>
+
+    <div class="timer-container">
+      <i class="fa-solid fa-clock" style="color: var(--accent-purple); font-size: 18px;"></i>
+      <span class="timer-display" id="timer">20:00</span>
+      <button class="btn-timer" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-bar-bg">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-text" id="progress-text">0%</span>
+    </div>
+  </header>
+
+  <!-- SPLIT SCREEN MAIN CONTAINER -->
+  <main class="split-screen">
+
+    <!-- LEFT PANE: READING PASSAGE & GLOSSARY -->
+    <section class="pane" id="passage-pane">
+      
+      <div class="passage-title-box">
+        <h3>READING PASSAGE 3</h3>
+        <h2>The fluoridation controversy</h2>
+      </div>
+
+      <!-- PARAGRAPH 1 -->
+      <div class="paragraph-card" id="para-1">
+        <p class="passage-text">
+          <span class="sentence-span" id="s1-1">The long-standing debate about whether to fluoridate our drinking water continues.</span>
+          <span class="sentence-span" id="s1-2">Fluoridation is the addition of fluorine to public water supplies with the aim of reducing tooth decay.</span>
+          <span class="sentence-span" id="s1-3">The fluorine, when mixed with water, becomes fluoride and the desired concentration of fluoride in public water is approximately one part per million, depending on the regional temperature and hence the amount of water people are likely to drink.</span>
+          <span class="sentence-span" id="s1-4">Many studies, such as those by McClure in 1970 through to Burt in 1983, have shown that when children drink fluoridated water, their average rate of tooth decay seems greatly reduced.</span>
+          <span class="sentence-span" id="s1-5">A typical figure claimed is 50 percent reduction.</span>
+          <span class="sentence-span" id="s1-6">This apparently enormous benefit for children's teeth is the major argument in favor of fluoridation.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-1')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-1">
+          Cuộc tranh luận kéo dài về việc liệu có nên thêm flo vào nước uống hay không vẫn tiếp tục. Huỳnh quang hóa (Fluoridation) là việc thêm flo vào nguồn nước công cộng nhằm mục đích giảm sâu răng. Flo khi pha với nước sẽ trở thành florua và nồng độ florua mong muốn trong nước công cộng là khoảng một phần triệu (1 ppm), tùy thuộc vào nhiệt độ khu vực và do đó là lượng nước mà người dân có khả năng uống. Nhiều nghiên cứu, chẳng hạn như nghiên cứu của McClure năm 1970 cho đến Burt năm 1983, đã chỉ ra rằng khi trẻ em uống nước có chứa florua, tỷ lệ sâu răng trung bình của chúng dường như giảm đi đáng kể. Một con số điển hình được đưa ra là giảm 50%. Lợi ích cực kỳ to lớn này đối với răng của trẻ em là lập luận chính ủng hộ việc florua hóa.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 2 -->
+      <div class="paragraph-card" id="para-2">
+        <p class="passage-text">
+          <span class="sentence-span" id="s2-1">Three main grounds for opposition to fluoridation have been expressed.</span>
+          <span class="sentence-span" id="s2-2">First, opponents claim the benefits are exaggerated or not established.</span>
+          <span class="sentence-span" id="s2-3">Second, there are claims of health risks to parts of the population, for example, allergic reactions.</span>
+          <span class="sentence-span" id="s2-4">It is also accepted that high levels of fluoride can cause discoloration of otherwise healthy teeth.</span>
+          <span class="sentence-span" id="s2-5">Proponents do not consider this to be a problem in such small concentrations, whereas opponents disagree - especially because some people drink more water and obtain much more than the standard milligram of fluoride per day.</span>
+          <span class="sentence-span" id="s2-6">Third, fluoridation is thought to be an infringement on individual rights because it is compulsory medication of all members of a community.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-2')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-2">
+          Ba lý do chính phản đối việc florua hóa đã được đưa ra. Đầu tiên, những người phản đối cho rằng lợi ích bị phóng đại hoặc chưa được xác lập. Thứ hai, có những cáo buộc về nguy cơ sức khỏe đối với các bộ phận dân cư, ví dụ như phản ứng dị ứng. Người ta cũng chấp nhận rằng nồng độ florua cao có thể gây ra hiện tượng đổi màu ở những chiếc răng khỏe mạnh. Những người ủng hộ không coi đây là vấn đề ở nồng độ nhỏ như vậy, trong khi những người phản đối lại không đồng ý - đặc biệt là vì một số người uống nhiều nước hơn và nhận được nhiều hơn lượng florua tiêu chuẩn hàng ngày. Thứ ba, việc florua hóa được coi là vi phạm quyền cá nhân vì đây là việc bắt buộc dùng thuốc đối với tất cả các thành viên trong cộng đồng.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 3 -->
+      <div class="paragraph-card" id="para-3">
+        <p class="passage-text">
+          <span class="sentence-span" id="s3-1">An understanding of the fluoridation issue has important implications.</span>
+          <span class="sentence-span" id="s3-2">If, according to the experts, fluoridation is unquestionably a beneficial and non-hazardous measure, then the wisdom of allowing the public to vote on, and reject it must be questioned.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-3')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-3">
+          Việc hiểu rõ vấn đề florua hóa có những ý nghĩa quan trọng. Nếu theo các chuyên gia, florua hóa không còn nghi ngờ gì nữa là một biện pháp có lợi và không nguy hiểm, thì sự khôn ngoan của việc cho phép công chúng bỏ phiếu và bác bỏ nó cần phải được xem xét lại.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 4 -->
+      <div class="paragraph-card" id="para-4">
+        <p class="passage-text">
+          <span class="sentence-span" id="s4-1">Almost all studies that have been done have assumed that the scientific aspects of the controversy are unproblematic, and they have excluded science from sociological examination.</span>
+          <span class="sentence-span" id="s4-2">The traditional view is that science is a special kind of knowledge, which is established through scientific methods and objectively applied by members of a scientific community.</span>
+          <span class="sentence-span" id="s4-3">However, in recent years there has been a major challenge to this picture by a sociology of science that shows how scientific knowledge is socially negotiated, and inevitably linked to the values of the relevant parties, both scientists and nonscientists.</span>
+          <span class="sentence-span" id="s4-4">These challengers do not see scientific knowledge as exempt from social inquiry.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-4')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-4">
+          Hầu như tất cả các nghiên cứu đã được thực hiện đều giả định rằng các khía cạnh khoa học của tranh cãi là không có vấn đề gì, và họ đã loại trừ khoa học khỏi cuộc kiểm tra xã hội học. Quan điểm truyền thống cho rằng khoa học là một loại kiến thức đặc biệt, được thiết lập thông qua các phương pháp khoa học và được áp dụng một cách khách quan bởi các thành viên của cộng đồng khoa học. Tuy nhiên, trong những năm gần đây đã có một thách thức lớn đối với bức tranh này bởi một xã hội học khoa học cho thấy kiến thức khoa học được thương lượng về mặt xã hội như thế nào và liên kết tất yếu với các giá trị của các bên liên quan, cả nhà khoa học và không phải nhà khoa học. Những người thách thức này không coi kiến thức khoa học là miễn trừ khỏi cuộc điều tra xã hội.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 5 -->
+      <div class="paragraph-card" id="para-5">
+        <p class="passage-text">
+          <span class="sentence-span" id="s5-1">Kuhn (1970) argued that scientific knowledge does not always develop as an orderly process, but is characterized by periodic revolutions, in which the methods of study and the assessment criteria change in a fragmented way.</span>
+          <span class="sentence-span" id="s5-2">According to Kuhn, the shift from one scientific way of thinking to another is not made solely on the basis of clear rules of formal scientific practice, but can include social factors, though Kuhn has never developed a full analysis of what these might be.</span>
+          <span class="sentence-span" id="s5-3">Collins (1975) took this concept further when he asserted that the outcome of experiments was not something whose meaning could be immediately comprehended, but rather something for interpretation, discussion between scientists, and reinterpretation in the light of other experiments.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-5')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-5">
+          Kuhn (1970) cho rằng kiến thức khoa học không phải lúc nào cũng phát triển theo một quá trình trật tự, mà được đặc trưng bởi các cuộc cách mạng định kỳ, trong đó các phương pháp nghiên cứu và tiêu chí đánh giá thay đổi theo cách phân tán. Theo Kuhn, sự chuyển dịch từ cách tư duy khoa học này sang cách tư duy khoa học khác không chỉ dựa trên các quy tắc rõ ràng của thực hành khoa học chính thức, mà có thể bao gồm các yếu tố xã hội, mặc dù Kuhn chưa bao giờ phát triển một phân tích đầy đủ về những yếu tố này có thể là gì. Collins (1975) đã đưa khái niệm này đi xa hơn khi ông khẳng định rằng kết quả của các thí nghiệm không phải là điều có thể hiểu được ngay lập tức, mà là một cái gì đó cần giải thích, thảo luận giữa các nhà khoa học và giải thích lại dưới ánh sáng của các thí nghiệm khác.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 6 -->
+      <div class="paragraph-card" id="para-6">
+        <p class="passage-text">
+          <span class="sentence-span" id="s6-1">One interpretation of this analysis of science is that traditional distinctions between facts and theories, and between scientific knowledge and values, can no longer be justified.</span>
+          <span class="sentence-span" id="s6-2">Because social processes are involved at all stages of the creation, evaluation, and establishing of scientific knowledge, social values may also be involved.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-6')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-6">
+          Một cách giải thích về phân tích khoa học này là những phân biệt truyền thống giữa sự thật và lý thuyết, cũng như giữa kiến thức khoa học và giá trị, không còn có thể biện minh được nữa. Bởi vì các quá trình xã hội có liên quan ở tất cả các giai đoạn tạo ra, đánh giá và thiết lập kiến thức khoa học, các giá trị xã hội cũng có thể liên quan.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 7 -->
+      <div class="paragraph-card" id="para-7">
+        <p class="passage-text">
+          <span class="sentence-span" id="s7-1">In the same way as many scientists who study fluoridation have overlooked social values, sociologists have also downplayed an important part of the debate by ignoring the number of eminent scientists who have questioned aspects of fluoridation.</span>
+          <span class="sentence-span" id="s7-2">An example is the study by Sutton in 1960, which analyzed the classic North American studies of the effect of fluoridation on tooth decay, and found that each showed significant methodological shortcomings.</span>
+          <span class="sentence-span" id="s7-3">Sutton's detailed study throws doubt as to the extent of reductions in tooth decay from fluoridation.</span>
+          <span class="sentence-span" id="s7-4">Yet Sutton's book is not cited in a single analysis of the fluoridation issue by any sociologist.</span>
+          <span class="sentence-span" id="s7-5">In a situation of some scientific uncertainty, differences in values are highlighted.</span>
+          <span class="sentence-span" id="s7-6">A supporter of fluoridation might argue, 'The evidence for the benefits of fluoridation is quite substantial, while the evidence for harm is limited and dubious. I think the likely benefits outweigh the possible dangers; hence I support fluoridation because it is the cheapest and easiest way to make sure every child reaps the benefits.'</span>
+          <span class="sentence-span" id="s7-7">An opponent might argue, 'Though the evidence for the benefits of fluoridation is substantial, there is some doubt about it. Since fluoridation is not necessary for good teeth, we should forego the benefits if there is some slight chance of harm. Some scientists claim that a small percentage of the population could be harmed by fluoride. Therefore I oppose fluoridation of water supplies and favor the voluntary use of fluoride tablets by those who want to take them.'</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-7')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-7">
+          Giống như nhiều nhà khoa học nghiên cứu về việc florua hóa đã bỏ qua các giá trị xã hội, các nhà xã hội học cũng đã xem nhẹ một phần quan trọng của cuộc tranh luận bằng cách lờ đi số lượng các nhà khoa học lỗi lạc đã hoài nghi các khía cạnh của việc florua hóa. Một ví dụ là nghiên cứu của Sutton năm 1960, phân tích các nghiên cứu kinh điển ở Bắc Mỹ về ảnh hưởng của việc florua hóa đối với tình trạng sâu răng, và phát hiện ra rằng mỗi nghiên cứu đều cho thấy những thiếu sót phương pháp luận đáng kể. Nghiên cứu chi tiết của Sutton gây nghi ngờ về mức độ giảm sâu răng từ việc florua hóa. Tuy nhiên, cuốn sách của Sutton không được trích dẫn trong bất kỳ phân tích nào về vấn đề florua hóa bởi bất kỳ nhà xã hội học nào. Trong tình trạng còn chưa chắc chắn về mặt khoa học, sự khác biệt về giá trị sẽ nổi bật lên. Một người ủng hộ florua hóa có thể lập luận: 'Bằng chứng về lợi ích của florua hóa là khá lớn, trong khi bằng chứng về tác hại lại hạn chế và mơ hồ. Tôi nghĩ những lợi ích có thể có vượt trội hơn những rủi ro có thể xảy ra; do đó tôi ủng hộ việc florua hóa vì đó là cách rẻ nhất và dễ nhất để đảm bảo mọi trẻ em đều được hưởng lợi.' Một người phản đối có thể lập luận: 'Mặc dù bằng chứng về lợi ích của florua hóa là đáng kể, nhưng vẫn có một số nghi ngờ về nó. Vì việc florua hóa là không cần thiết để có răng tốt, chúng ta nên từ bỏ các lợi ích nếu có một chút khả năng gây hại. Một số nhà khoa học cho rằng một tỷ lệ nhỏ dân số có thể bị hại do florua. Vì vậy tôi phản đối việc florua hóa nguồn nước và ủng hộ việc sử dụng tự nguyện các viên florua bởi những ai muốn dùng.'
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 8 -->
+      <div class="paragraph-card" id="para-8">
+        <p class="passage-text">
+          <span class="sentence-span" id="s8-1">Both arguments consider the scientific evidence concerning fluoridation, but differ in their assessments of the social benefits and costs.</span>
+          <span class="sentence-span" id="s8-2">This difference is not between rationality and irrationality but is a legitimate difference in values, for example, the positive value placed on good teeth, the negative value placed on possible health risks, and the social benefits or costs of compulsory or voluntary intake of fluorides.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-8')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn me này 🌟
+        </button>
+        <div class="translation-box" id="trans-8">
+          Cả hai lập luận đều xem xét bằng chứng khoa học liên quan đến florua hóa, nhưng khác nhau trong việc đánh giá lợi ích và chi phí xã hội. Sự khác biệt này không phải giữa sự hợp lý và sự phi lý mà là sự khác biệt chính đáng về giá trị, ví dụ, giá trị tích cực đặt vào răng tốt, giá trị tiêu cực đặt vào nguy cơ sức khỏe có thể xảy ra và lợi ích hoặc chi phí xã hội của việc hấp thụ florua bắt buộc hoặc tự nguyện.
+        </div>
+      </div>
+
+      <!-- PARAGRAPH 9 -->
+      <div class="paragraph-card" id="para-9">
+        <p class="passage-text">
+          <span class="sentence-span" id="s9-1">From the sociological point of view, opposition to fluoridation is not necessarily irrational.</span>
+          <span class="sentence-span" id="s9-2">Rather, claims to rationality and to scientific authority are better seen as part of a strategy to promote fluoridation than as incontrovertible statements of fact.</span>
+          <span class="sentence-span" id="s9-3">Second, social values are likely to be bound up in any decision about fluoridation, so this is not an issue on which declarations by scientific experts ought to be considered the final word.</span>
+        </p>
+        <button class="btn-translate" onclick="toggleTranslation('trans-9')">
+          <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+        </button>
+        <div class="translation-box" id="trans-9">
+          Từ góc độ xã hội học, sự phản đối việc florua hóa không nhất thiết là phi lý. Đúng hơn, các tuyên bố về tính hợp lý và thẩm quyền khoa học tốt nhất nên được coi là một phần của chiến lược thúc đẩy việc florua hóa hơn là những tuyên bố sự thật không thể chối cãi. Thứ hai, các giá trị xã hội có khả năng gắn liền với bất kỳ quyết định nào về florua hóa, vì vậy đây không phải là vấn đề mà các tuyên bố của các chuyên gia khoa học nên được coi là lời phán quyết cuối cùng.
+        </div>
+      </div>
+
+      <!-- GLOSSARY TABLE (50 ACADEMIC WORDS) -->
+      <div class="glossary-section">
+        <h3><i class="fa-solid fa-book-open"></i> BẢNG TỪ VỰNG ACADEMIC (GLOSSARY B2-C2)</h3>
+        <div class="glossary-table-wrapper">
+          <table class="glossary-table">
+            <thead>
+              <tr>
+                <th>Từ vựng</th>
+                <th>Loại từ</th>
+                <th>Nghĩa Tiếng Việt</th>
+                <th>Từ đồng nghĩa / Ngữ cảnh</th>
+              </tr>
+            </thead>
+            <tbody id="glossary-body">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANE: EXERCISES -->
+    <section class="pane" id="exercise-pane">
+      
+      <!-- SECTION 1: QUESTIONS 27-31 -->
+      <div class="exercise-header">
+        <span><i class="fa-solid fa-list-check"></i> Questions 27–31</span>
+        <span style="font-size: 13px; font-weight: 700;">Multiple Choice</span>
+      </div>
+
+      <!-- Q27 -->
+      <div class="question-card" id="qc-27">
+        <span class="question-num">Question 27</span>
+        <p class="question-text">27. The optimum amount of fluorine in fluoridated water is calculated partly according to</p>
+        <div class="mcq-options">
+          <button class="option-btn" onclick="checkMCQ(27, 'A', this)">
+            <span style="font-weight:900;">A</span> how hot the area is.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(27, 'B', this)">
+            <span style="font-weight:900;">B</span> how warm the water is.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(27, 'C', this)">
+            <span style="font-weight:900;">C</span> how many dental problems there are in the community.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(27, 'D', this)">
+            <span style="font-weight:900;">D</span> how much fluorine the community chooses to have in its water.
+          </button>
+        </div>
+        <div class="explanation-box" id="exp-27">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 27:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> A</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Lượng flo tối ưu trong nước huỳnh quang hóa được tính toán một phần theo mức độ nóng của khu vực (how hot the area is).</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "the desired concentration of fluoride in public water is approximately one part per million, depending on the regional temperature and hence the amount of water people are likely to drink."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Nồng độ florua mong muốn trong nước công cộng là khoảng một phần triệu, tùy thuộc vào nhiệt độ khu vực và do đó là lượng nước mà người dân có khả năng uống.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> regional temperature ~ how hot the area is</div>
+          <button class="btn-locate" onclick="locateSentence('s1-3', 'para-1')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 3, Para 1)</button>
+        </div>
+      </div>
+
+      <!-- Q28 -->
+      <div class="question-card" id="qc-28">
+        <span class="question-num">Question 28</span>
+        <p class="question-text">28. One reason given by the writer for opposing fluoridation is that</p>
+        <div class="mcq-options">
+          <button class="option-btn" onclick="checkMCQ(28, 'A', this)">
+            <span style="font-weight:900;">A</span> it may contribute to tooth decay.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(28, 'B', this)">
+            <span style="font-weight:900;">B</span> it will be unacceptably expensive for the public.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(28, 'C', this)">
+            <span style="font-weight:900;">C</span> obligatory fluoridation takes away personal freedom.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(28, 'D', this)">
+            <span style="font-weight:900;">D</span> excessive fluoride could be added to the water by mistake.
+          </button>
+        </div>
+        <div class="explanation-box" id="exp-28">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 28:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> C</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Một lý do được người viết đưa ra để phản đối việc florua hóa là việc florua hóa bắt buộc tước đi quyền tự do cá nhân.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "Third, fluoridation is thought to be an infringement on individual rights because it is compulsory medication of all members of a community."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Thứ ba, việc florua hóa được coi là vi phạm quyền cá nhân vì đây là việc bắt buộc dùng thuốc đối với tất cả các thành viên trong cộng đồng.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> infringement on individual rights / compulsory ~ obligatory / takes away personal freedom</div>
+          <button class="btn-locate" onclick="locateSentence('s2-6', 'para-2')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 6, Para 2)</button>
+        </div>
+      </div>
+
+      <!-- Q29 -->
+      <div class="question-card" id="qc-29">
+        <span class="question-num">Question 29</span>
+        <p class="question-text">29. The writer mentions Kuhn in order to</p>
+        <div class="mcq-options">
+          <button class="option-btn" onclick="checkMCQ(29, 'A', this)">
+            <span style="font-weight:900;">A</span> provide a contrast with the view of Collins.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(29, 'B', this)">
+            <span style="font-weight:900;">B</span> support the rational nature of scientific inquiry.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(29, 'C', this)">
+            <span style="font-weight:900;">C</span> demonstrate that Kuhn did not argue his case adequately.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(29, 'D', this)">
+            <span style="font-weight:900;">D</span> show that science can be influenced by non-scientific considerations.
+          </button>
+        </div>
+        <div class="explanation-box" id="exp-29">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 29:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> D</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Tác giả đề cập đến Kuhn nhằm mục đích chỉ ra rằng khoa học có thể bị ảnh hưởng bởi các yếu tố phi khoa học (xã hội).</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "According to Kuhn, the shift from one scientific way of thinking to another is not made solely on the basis of clear rules of formal scientific practice, but can include social factors..."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Theo Kuhn, sự chuyển dịch từ cách tư duy khoa học này sang cách tư duy khoa học khác không chỉ dựa trên các quy tắc rõ ràng của thực hành khoa học chính thức, mà có thể bao gồm các yếu tố xã hội...</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> social factors ~ non-scientific considerations</div>
+          <button class="btn-locate" onclick="locateSentence('s5-2', 'para-5')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 2, Para 5)</button>
+        </div>
+      </div>
+
+      <!-- Q30 -->
+      <div class="question-card" id="qc-30">
+        <span class="question-num">Question 30</span>
+        <p class="question-text">30. What did Sutton's research discover about earlier studies in North America?</p>
+        <div class="mcq-options">
+          <button class="option-btn" onclick="checkMCQ(30, 'A', this)">
+            <span style="font-weight:900;">A</span> There were failings in the way they were carried out.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(30, 'B', this)">
+            <span style="font-weight:900;">B</span> The scientists involved had achieved unique results.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(30, 'C', this)">
+            <span style="font-weight:900;">C</span> Proponents of fluoridation had not understood its long-term effects.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(30, 'D', this)">
+            <span style="font-weight:900;">D</span> Fluoridation had a greater effect on tooth decay than previously believed.
+          </button>
+        </div>
+        <div class="explanation-box" id="exp-30">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 30:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> A</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Nghiên cứu của Sutton đã phát hiện ra điều gì về các nghiên cứu trước đây ở Bắc Mỹ? (Có những sai sót trong cách chúng được thực hiện).</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "An example is the study by Sutton in 1960, which analyzed the classic North American studies of the effect of fluoridation on tooth decay, and found that each showed significant methodological shortcomings."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Một ví dụ là nghiên cứu của Sutton năm 1960, phân tích các nghiên cứu kinh điển ở Bắc Mỹ về ảnh hưởng của việc florua hóa đối với tình trạng sâu răng, và phát hiện ra rằng mỗi nghiên cứu đều cho thấy những thiếu sót phương pháp luận đáng kể.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> methodological shortcomings ~ failings in the way they were carried out</div>
+          <button class="btn-locate" onclick="locateSentence('s7-2', 'para-7')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 2, Para 7)</button>
+        </div>
+      </div>
+
+      <!-- Q31 -->
+      <div class="question-card" id="qc-31">
+        <span class="question-num">Question 31</span>
+        <p class="question-text">31. In the last paragraph, what does the writer say about scientists?</p>
+        <div class="mcq-options">
+          <button class="option-btn" onclick="checkMCQ(31, 'A', this)">
+            <span style="font-weight:900;">A</span> They should reveal their true motivations.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(31, 'B', this)">
+            <span style="font-weight:900;">B</span> They should not decide the fluoridation policy.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(31, 'C', this)">
+            <span style="font-weight:900;">C</span> They are solely concerned with scientific truths.
+          </button>
+          <button class="option-btn" onclick="checkMCQ(31, 'D', this)">
+            <span style="font-weight:900;">D</span> They cannot reach agreement on the fluoridation issue.
+          </button>
+        </div>
+        <div class="explanation-box" id="exp-31">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 31:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> B</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Trong đoạn cuối, tác giả nói gì về các nhà khoa học? (Họ không nên là người quyết định chính sách florua hóa).</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "Second, social values are likely to be bound up in any decision about fluoridation, so this is not an issue on which declarations by scientific experts ought to be considered the final word."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Thứ hai, các giá trị xã hội có khả năng gắn liền với bất kỳ quyết định nào về florua hóa, vì vậy đây không phải là vấn đề mà các tuyên bố của các chuyên gia khoa học nên được coi là lời phán quyết cuối cùng.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> declarations by scientific experts ought not to be final word ~ should not decide policy</div>
+          <button class="btn-locate" onclick="locateSentence('s9-3', 'para-9')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 3, Para 9)</button>
+        </div>
+      </div>
+
+      <!-- SECTION 2: QUESTIONS 32-35 -->
+      <div class="exercise-header">
+        <span><i class="fa-solid fa-circle-question"></i> Questions 32–35</span>
+        <span style="font-size: 13px; font-weight: 700;">YES / NO / NOT GIVEN</span>
+      </div>
+
+      <!-- Q32 -->
+      <div class="question-card" id="qc-32">
+        <span class="question-num">Question 32</span>
+        <p class="question-text">32. Scientific knowledge should be kept separate from social values.</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-32" onchange="checkSelect(32, 'NO')">
+            <option value="">-- Chọn đáp án YES / NO / NOT GIVEN --</option>
+            <option value="YES">YES</option>
+            <option value="NO">NO</option>
+            <option value="NOT GIVEN">NOT GIVEN</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-32">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 32:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> NO</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Kiến thức khoa học nên được tách biệt khỏi các giá trị xã hội.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "One interpretation of this analysis of science is that traditional distinctions between facts and theories, and between scientific knowledge and values, can no longer be justified."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Một cách giải thích về phân tích khoa học này là những phân biệt truyền thống giữa sự thật và lý thuyết, cũng như giữa kiến thức khoa học và giá trị, không còn có thể biện minh được nữa.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> keep separate ~ traditional distinctions (đoạn văn khẳng định không thể phân biệt/biện minh nữa -> Mâu thuẫn -> NO)</div>
+          <button class="btn-locate" onclick="locateSentence('s6-1', 'para-6')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 1, Para 6)</button>
+        </div>
+      </div>
+
+      <!-- Q33 -->
+      <div class="question-card" id="qc-33">
+        <span class="question-num">Question 33</span>
+        <p class="question-text">33. Many sociologists have disregarded the doubts that some scientists have concerning fluoridation.</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-33" onchange="checkSelect(33, 'YES')">
+            <option value="">-- Chọn đáp án YES / NO / NOT GIVEN --</option>
+            <option value="YES">YES</option>
+            <option value="NO">NO</option>
+            <option value="NOT GIVEN">NOT GIVEN</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-33">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 33:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> YES</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Nhiều nhà xã hội học đã lờ đi những nghi ngờ mà một số nhà khoa học mắc phải liên quan đến việc florua hóa.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "sociologists have also downplayed an important part of the debate by ignoring the number of eminent scientists who have questioned aspects of fluoridation."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> các nhà xã hội học cũng đã xem nhẹ một phần quan trọng của cuộc tranh luận bằng cách lờ đi số lượng các nhà khoa học lỗi lạc đã hoài nghi các khía cạnh của việc florua hóa.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> disregarded ~ downplayed / ignoring; doubts ~ questioned</div>
+          <button class="btn-locate" onclick="locateSentence('s7-1', 'para-7')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 1, Para 7)</button>
+        </div>
+      </div>
+
+      <!-- Q34 -->
+      <div class="question-card" id="qc-34">
+        <span class="question-num">Question 34</span>
+        <p class="question-text">34. Sutton's findings have been given insufficient attention by scientists outside of North America.</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-34" onchange="checkSelect(34, 'NOT GIVEN')">
+            <option value="">-- Chọn đáp án YES / NO / NOT GIVEN --</option>
+            <option value="YES">YES</option>
+            <option value="NO">NO</option>
+            <option value="NOT GIVEN">NOT GIVEN</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-34">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 34:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> NOT GIVEN</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Phát hiện của Sutton không nhận được sự chú ý đầy đủ từ các nhà khoa học ngoài Bắc Mỹ.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "Yet Sutton's book is not cited in a single analysis of the fluoridation issue by any sociologist."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Tuy nhiên, cuốn sách của Sutton không được trích dẫn trong bất kỳ phân tích nào về vấn đề florua hóa bởi bất kỳ nhà xã hội học nào.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> Bài đọc chỉ nói sách của Sutton không được các "nhà xã hội học" trích dẫn, hoàn toàn KHÔNG đề cập đến phản ứng hay sự chú ý của các "nhà khoa học bên ngoài Bắc Mỹ" -> NOT GIVEN.</div>
+          <button class="btn-locate" onclick="locateSentence('s7-4', 'para-7')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 4, Para 7)</button>
+        </div>
+      </div>
+
+      <!-- Q35 -->
+      <div class="question-card" id="qc-35">
+        <span class="question-num">Question 35</span>
+        <p class="question-text">35. There are valid arguments on both sides of the fluoridation debate.</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-35" onchange="checkSelect(35, 'YES')">
+            <option value="">-- Chọn đáp án YES / NO / NOT GIVEN --</option>
+            <option value="YES">YES</option>
+            <option value="NO">NO</option>
+            <option value="NOT GIVEN">NOT GIVEN</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-35">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 35:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> YES</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Có những lập luận hợp lý ở cả hai phía của cuộc tranh luận florua hóa.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "Both arguments consider the scientific evidence concerning fluoridation... This difference is not between rationality and irrationality but is a legitimate difference in values..."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Cả hai lập luận đều xem xét bằng chứng khoa học liên quan đến florua hóa... Sự khác biệt này không phải giữa sự hợp lý và phi lý mà là sự khác biệt chính đáng về giá trị...</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> valid arguments ~ legitimate difference in values</div>
+          <button class="btn-locate" onclick="locateSentence('s8-2', 'para-8')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 2, Para 8)</button>
+        </div>
+      </div>
+
+      <!-- SECTION 3: QUESTIONS 36-40 -->
+      <div class="exercise-header">
+        <span><i class="fa-solid fa-link"></i> Questions 36–40</span>
+        <span style="font-size: 13px; font-weight: 700;">Matching Endings</span>
+      </div>
+
+      <div style="background:#f1f5f9; padding:14px; border-radius:14px; font-size:13.5px; margin-bottom:16px; border:1px solid #cbd5e1;">
+        <strong>Danh sách các vế kết thúc (Options A-G):</strong><br>
+        <strong>A</strong> The results of scientific research are not always understood at first<br>
+        <strong>B</strong> It is impossible to say what the writer thinks about this<br>
+        <strong>C</strong> People should be able to choose whether they want fluoride<br>
+        <strong>D</strong> There is insufficient proof to support a cautious approach<br>
+        <strong>E</strong> The serious damage fluoride causes far outweighs any positive effects<br>
+        <strong>F</strong> Children are not the only ones who benefit from fluoridation<br>
+        <strong>G</strong> Scientific knowledge is affected by the beliefs of everyone concerned
+      </div>
+
+      <!-- Q36 -->
+      <div class="question-card" id="qc-36">
+        <span class="question-num">Question 36</span>
+        <p class="question-text">36. The traditional view of science is that ________</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-36" onchange="checkSelect(36, 'B')">
+            <option value="">-- Chọn kết thúc thích hợp (A-G) --</option>
+            <option value="A">A - The results of scientific research are not always understood at first</option>
+            <option value="B">B - It is impossible to say what the writer thinks about this</option>
+            <option value="C">C - People should be able to choose whether they want fluoride</option>
+            <option value="D">D - There is insufficient proof to support a cautious approach</option>
+            <option value="E">E - The serious damage fluoride causes far outweighs any positive effects</option>
+            <option value="F">F - Children are not the only ones who benefit from fluoridation</option>
+            <option value="G">G - Scientific knowledge is affected by the beliefs of everyone concerned</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-36">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 36:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> B</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Quan điểm truyền thống về khoa học là... (B - Không thể nói tác giả nghĩ gì về điều này / Hoặc loại trừ).</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "The traditional view is that science is a special kind of knowledge, which is established through scientific methods and objectively applied by members of a scientific community."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Quan điểm truyền thống cho rằng khoa học là một loại kiến thức đặc biệt, được thiết lập thông qua các phương pháp khoa học và được áp dụng một cách khách quan...</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> Quan điểm truyền thống coi khoa học là khách quan độc lập, không trùng với A, C, D, E, F, G nên ghép vế B.</div>
+          <button class="btn-locate" onclick="locateSentence('s4-2', 'para-4')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 2, Para 4)</button>
+        </div>
+      </div>
+
+      <!-- Q37 -->
+      <div class="question-card" id="qc-37">
+        <span class="question-num">Question 37</span>
+        <p class="question-text">37. A sociological view of science argues that ________</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-37" onchange="checkSelect(37, 'G')">
+            <option value="">-- Chọn kết thúc thích hợp (A-G) --</option>
+            <option value="A">A - The results of scientific research are not always understood at first</option>
+            <option value="B">B - It is impossible to say what the writer thinks about this</option>
+            <option value="C">C - People should be able to choose whether they want fluoride</option>
+            <option value="D">D - There is insufficient proof to support a cautious approach</option>
+            <option value="E">E - The serious damage fluoride causes far outweighs any positive effects</option>
+            <option value="F">F - Children are not the only ones who benefit from fluoridation</option>
+            <option value="G">G - Scientific knowledge is affected by the beliefs of everyone concerned</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-37">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 37:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> G</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Quan điểm xã hội học về khoa học cho rằng kiến thức khoa học bị ảnh hưởng bởi niềm tin của tất cả những người liên quan.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "...a sociology of science that shows how scientific knowledge is socially negotiated, and inevitably linked to the values of the relevant parties, both scientists and nonscientists."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> ...xã hội học khoa học cho thấy kiến thức khoa học được thương lượng về mặt xã hội như thế nào và liên kết tất yếu với các giá trị của các bên liên quan, cả nhà khoa học và không phải nhà khoa học.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> values of relevant parties (scientists and nonscientists) ~ beliefs of everyone concerned</div>
+          <button class="btn-locate" onclick="locateSentence('s4-3', 'para-4')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 3, Para 4)</button>
+        </div>
+      </div>
+
+      <!-- Q38 -->
+      <div class="question-card" id="qc-38">
+        <span class="question-num">Question 38</span>
+        <p class="question-text">38. Collins is of the opinion that ________</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-38" onchange="checkSelect(38, 'A')">
+            <option value="">-- Chọn kết thúc thích hợp (A-G) --</option>
+            <option value="A">A - The results of scientific research are not always understood at first</option>
+            <option value="B">B - It is impossible to say what the writer thinks about this</option>
+            <option value="C">C - People should be able to choose whether they want fluoride</option>
+            <option value="D">D - There is insufficient proof to support a cautious approach</option>
+            <option value="E">E - The serious damage fluoride causes far outweighs any positive effects</option>
+            <option value="F">F - Children are not the only ones who benefit from fluoridation</option>
+            <option value="G">G - Scientific knowledge is affected by the beliefs of everyone concerned</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-38">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 38:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> A</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Collins có quan điểm rằng kết quả nghiên cứu khoa học không phải lúc nào cũng được hiểu ngay lập tức.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "Collins (1975)... asserted that the outcome of experiments was not something whose meaning could be immediately comprehended, but rather something for interpretation..."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Collins (1975) khẳng định rằng kết quả của các thí nghiệm không phải là điều có thể hiểu được ngay lập tức, mà là một cái gì đó cần giải thích...</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> outcome of experiments ~ results of research; not immediately comprehended ~ not always understood at first</div>
+          <button class="btn-locate" onclick="locateSentence('s5-3', 'para-5')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 3, Para 5)</button>
+        </div>
+      </div>
+
+      <!-- Q39 -->
+      <div class="question-card" id="qc-39">
+        <span class="question-num">Question 39</span>
+        <p class="question-text">39. The writer suggests that a supporter of fluoridation may conclude that ________</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-39" onchange="checkSelect(39, 'D')">
+            <option value="">-- Chọn kết thúc thích hợp (A-G) --</option>
+            <option value="A">A - The results of scientific research are not always understood at first</option>
+            <option value="B">B - It is impossible to say what the writer thinks about this</option>
+            <option value="C">C - People should be able to choose whether they want fluoride</option>
+            <option value="D">D - There is insufficient proof to support a cautious approach</option>
+            <option value="E">E - The serious damage fluoride causes far outweighs any positive effects</option>
+            <option value="F">F - Children are not the only ones who benefit from fluoridation</option>
+            <option value="G">G - Scientific knowledge is affected by the beliefs of everyone concerned</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-39">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 39:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> D</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Tác giả gợi ý rằng người ủng hộ florua hóa có thể kết luận rằng không đủ bằng chứng để hỗ trợ một tiếp cận thận trọng (e ngại tác hại).</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "A supporter of fluoridation might argue, 'The evidence for the benefits of fluoridation is quite substantial, while the evidence for harm is limited and dubious.'"</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Một người ủng hộ florua hóa có thể lập luận: 'Bằng chứng về lợi ích của florua hóa là khá lớn, trong khi bằng chứng về tác hại lại hạn chế và mơ hồ.'</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> evidence for harm is limited and dubious ~ insufficient proof to support cautious approach</div>
+          <button class="btn-locate" onclick="locateSentence('s7-6', 'para-7')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 6, Para 7)</button>
+        </div>
+      </div>
+
+      <!-- Q40 -->
+      <div class="question-card" id="qc-40">
+        <span class="question-num">Question 40</span>
+        <p class="question-text">40. The writer suggests that an opponent of fluoridation may conclude that ________</p>
+        <div class="custom-select-wrapper">
+          <select class="custom-select" id="select-40" onchange="checkSelect(40, 'C')">
+            <option value="">-- Chọn kết thúc thích hợp (A-G) --</option>
+            <option value="A">A - The results of scientific research are not always understood at first</option>
+            <option value="B">B - It is impossible to say what the writer thinks about this</option>
+            <option value="C">C - People should be able to choose whether they want fluoride</option>
+            <option value="D">D - There is insufficient proof to support a cautious approach</option>
+            <option value="E">E - The serious damage fluoride causes far outweighs any positive effects</option>
+            <option value="F">F - Children are not the only ones who benefit from fluoridation</option>
+            <option value="G">G - Scientific knowledge is affected by the beliefs of everyone concerned</option>
+          </select>
+        </div>
+        <div class="explanation-box" id="exp-40">
+          <div class="exp-title"><i class="fa-solid fa-lightbulb"></i> GIẢI THÍCH CHI TIẾT CÂU 40:</div>
+          <div class="exp-item"><strong>(1) ĐÁP ÁN:</strong> C</div>
+          <div class="exp-item"><strong>(2) CÂU HỎI:</strong> Tác giả gợi ý rằng người phản đối florua hóa có thể kết luận rằng mọi người nên được tự lựa chọn liệu họ có muốn dùng florua hay không.</div>
+          <div class="exp-item"><strong>(3) ĐOẠN CHỨA ĐÁP ÁN:</strong> "Therefore I oppose fluoridation of water supplies and favor the voluntary use of fluoride tablets by those who want to take them."</div>
+          <div class="exp-item"><strong>DỊCH NGHĨA:</strong> Vì vậy tôi phản đối việc florua hóa nguồn nước và ủng hộ việc sử dụng tự nguyện các viên florua bởi những ai muốn dùng.</div>
+          <div class="exp-item"><strong>(4) TỪ ĐỒNG NGHĨA:</strong> voluntary use by those who want ~ choose whether they want</div>
+          <button class="btn-locate" onclick="locateSentence('s7-7', 'para-7')"><i class="fa-solid fa-arrow-pointer"></i> Vị trí trong bài (Sentence 7, Para 7)</button>
+        </div>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <div class="submit-container">
+        <button class="btn-submit" onclick="submitTest()">
+          <i class="fa-solid fa-paper-plane"></i> NỘP BÀI THI
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- RESULT MODAL -->
+  <div class="modal-overlay" id="result-modal">
+    <div class="modal-card">
+      <div class="modal-icon" id="modal-emoji">🏆</div>
+      <h2 style="color: var(--accent-purple); font-size: 24px; font-weight: 900;">KẾT QUẢ BÀI LÀM</h2>
+      <div class="score-circle">
+        <span class="score-num" id="modal-score-num">0</span>
+        <span class="score-total">/ 14 câu</span>
+      </div>
+      <p class="feedback-text" id="modal-feedback">Xuất sắc!</p>
+      <button class="btn-close-modal" onclick="closeModal()">ĐÓNG VÀ XEM CHI TIẾT</button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* ==================== DATA & ANSWER KEYS ==================== */
+    const ANSWER_KEYS = {
+      27: 'A',
+      28: 'C',
+      29: 'D',
+      30: 'A',
+      31: 'B',
+      32: 'NO',
+      33: 'YES',
+      34: 'NOT GIVEN',
+      35: 'YES',
+      36: 'B',
+      37: 'G',
+      38: 'A',
+      39: 'D',
+      40: 'C'
+    };
+
+    let userAnswers = {};
+    let timerSeconds = 1200; // 20 minutes
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // 50 Academic Vocabulary List
+    const GLOSSARY_DATA = [
+      { word: "Fluoridation", pos: "n", meaning: "Sự thêm flo vào nước", synonym: "Addition of fluorine" },
+      { word: "Tooth decay", pos: "n", meaning: "Sâu răng", synonym: "Dental caries" },
+      { word: "Concentration", pos: "n", meaning: "Nồng độ, sự tập trung", synonym: "Proportion / density" },
+      { word: "Approximately", pos: "adv", meaning: "Khoảng, xấp xỉ", synonym: "Roughly / about" },
+      { word: "Claimed", pos: "v", meaning: "Được tuyên bố, cho là", synonym: "Asserted / alleged" },
+      { word: "Enormous", pos: "adj", meaning: "To lớn, khổng lồ", synonym: "Huge / massive" },
+      { word: "In favor of", pos: "prep", meaning: "Ủng hộ cái gì", synonym: "Supporting / pro" },
+      { word: "Opposition", pos: "n", meaning: "Sự phản đối", synonym: "Resistance / objection" },
+      { word: "Exaggerated", pos: "adj", meaning: "Bị phóng đại", synonym: "Overstated" },
+      { word: "Discoloration", pos: "n", meaning: "Sự đổi màu, xỉn màu", synonym: "Staining / tarnishing" },
+      { word: "Proponents", pos: "n", meaning: "Người ủng hộ", synonym: "Supporters / advocates" },
+      { word: "Whereas", pos: "conj", meaning: "Trong khi đó", synonym: "While / in contrast" },
+      { word: "Infringement", pos: "n", meaning: "Sự vi phạm (quyền)", synonym: "Violation / breach" },
+      { word: "Compulsory", pos: "adj", meaning: "Bắt buộc", synonym: "Obligatory / mandatory" },
+      { word: "Medication", pos: "n", meaning: "Việc dùng thuốc điều trị", synonym: "Treatment / drug administration" },
+      { word: "Implications", pos: "n", meaning: "Hệ quả, ý nghĩa", synonym: "Consequences / ramifications" },
+      { word: "Unquestionably", pos: "adv", meaning: "Không thể nghi ngờ", synonym: "Undoubtedly / indisputably" },
+      { word: "Non-hazardous", pos: "adj", meaning: "Không nguy hiểm", synonym: "Safe / harmless" },
+      { word: "Wisdom", pos: "n", meaning: "Sự khôn ngoan", synonym: "Sensibleness / prudence" },
+      { word: "Controversy", pos: "n", meaning: "Cuộc tranh cãi", synonym: "Debate / dispute" },
+      { word: "Excluded", pos: "v", meaning: "Loại trừ", synonym: "Left out / omitted" },
+      { word: "Sociological", pos: "adj", meaning: "Thuộc xã hội học", synonym: "Social-scientific" },
+      { word: "Traditional", pos: "adj", meaning: "Truyền thống", synonym: "Conventional / customary" },
+      { word: "Objectively", pos: "adv", meaning: "Một cách khách quan", synonym: "Impartially / neutrally" },
+      { word: "Challenge", pos: "n/v", meaning: "Thách thức, phản bác", synonym: "Question / contest" },
+      { word: "Negotiated", pos: "v", meaning: "Được thương lượng", synonym: "Agreed / bargained" },
+      { word: "Inevitably", pos: "adv", meaning: "Tất yếu, không thể tránh", synonym: "Unavoidably" },
+      { word: "Exempt from", pos: "adj", meaning: "Được miễn trừ khỏi", synonym: "Free from / spared" },
+      { word: "Orderly", pos: "adj", meaning: "Có trật tự", synonym: "Systematic / structured" },
+      { word: "Revolutions", pos: "n", meaning: "Các cuộc cách mạng", synonym: "Upheavals / radical changes" },
+      { word: "Assessment criteria", pos: "n", meaning: "Tiêu chí đánh giá", synonym: "Evaluation standards" },
+      { word: "Fragmented", pos: "adj", meaning: "Phân tán, manh mún", synonym: "Disjointed / broken" },
+      { word: "Formal", pos: "adj", meaning: "Chính thức, trang trọng", synonym: "Official / rigorous" },
+      { word: "Asserted", pos: "v", meaning: "Khẳng định", synonym: "Claimed / declared" },
+      { word: "Comprehended", pos: "v", meaning: "Được hiểu rõ", synonym: "Understood / grasped" },
+      { word: "Interpretation", pos: "n", meaning: "Sự giải thích, diễn giải", synonym: "Explanation / construal" },
+      { word: "Justified", pos: "adj", meaning: "Được biện minh, hợp lý", synonym: "Vindicated / warranted" },
+      { word: "Overlooked", pos: "v", meaning: "Bỏ qua, lờ đi", synonym: "Ignored / neglected" },
+      { word: "Downplayed", pos: "v", meaning: "Xem nhẹ, làm giảm tầm quan trọng", synonym: "Understated / minimized" },
+      { word: "Eminent", pos: "adj", meaning: "Lỗi lạc, xuất sắc", synonym: "Prominent / distinguished" },
+      { word: "Shortcomings", pos: "n", meaning: "Những thiếu sót, khuyết điểm", synonym: "Defects / flaws" },
+      { word: "Uncertainty", pos: "n", meaning: "Sự không chắc chắn", synonym: "Doubt / ambiguity" },
+      { word: "Substantial", pos: "adj", meaning: "Đáng kể, lớn", synonym: "Considerable / significant" },
+      { word: "Dubious", pos: "adj", meaning: "Mơ hồ, đáng nghi", synonym: "Doubtful / suspicious" },
+      { word: "Outweigh", pos: "v", meaning: "Vượt trội hơn", synonym: "Surpass / exceed" },
+      { word: "Forego", pos: "v", meaning: "Từ bỏ, bỏ qua", synonym: "Relinquish / give up" },
+      { word: "Voluntary", pos: "adj", meaning: "Tự nguyện", synonym: "Optional / uncompelled" },
+      { word: "Rationality", pos: "n", meaning: "Tính hợp lý, sự lý trí", synonym: "Reasonableness / logic" },
+      { word: "Legitimate", pos: "adj", meaning: "Chính đáng, hợp pháp", synonym: "Valid / genuine" },
+      { word: "Incontrovertible", pos: "adj", meaning: "Không thể chối cãi", synonym: "Indisputable / undeniable" }
+    ];
+
+    /* ==================== INIT & AUDIO SYNTHESIS ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGlossary();
+      initHighlightListener();
+    });
+
+    // Web Audio API Sound Effects (Zero External Audio Dependency)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'correct') {
+        // High-pitched happy "Ding"
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.3); // C6
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } else if (type === 'wrong') {
+        // Low "Buzzer"
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(110, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.4);
+      }
+    }
+
+    /* ==================== TIMER LOGIC ==================== */
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (!timerRunning) {
+        timerRunning = true;
+        btn.innerText = "TẠM DỪNG";
+        btn.style.background = "var(--wrong-red)";
+        timerInterval = setInterval(updateTimer, 1000);
+      } else {
+        timerRunning = false;
+        btn.innerText = "TIẾP TỤC";
+        btn.style.background = "var(--accent-purple)";
+        clearInterval(timerInterval);
+      }
+    }
+
+    function updateTimer() {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        alert("Đã hết giờ làm bài, vui lòng nộp bài nhé!");
+        disableAllInputs();
+        return;
+      }
+      timerSeconds--;
+      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const s = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timer').innerText = `${m}:${s}`;
+    }
+
+    function disableAllInputs() {
+      document.querySelectorAll('button.option-btn, select.custom-select, .btn-submit').forEach(el => {
+        el.disabled = true;
+        el.style.opacity = '0.6';
+        el.style.cursor = 'not-allowed';
+      });
+    }
+
+    /* ==================== TRANSLATION TOGGLE ==================== */
+    function toggleTranslation(transId) {
+      const box = document.getElementById(transId);
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+      } else {
+        box.style.display = 'block';
+      }
+    }
+
+    /* ==================== HIGHLIGHT SELECTION ==================== */
+    function initHighlightListener() {
+      document.addEventListener('mouseup', () => {
+        const sel = window.getSelection();
+        if (sel && sel.toString().trim().length > 0) {
+          const range = sel.getRangeAt(0);
+          const span = document.createElement('span');
+          span.className = 'user-highlight';
+          try {
+            range.surroundContents(span);
+          } catch (e) {
+            // In case selection crosses node boundaries
+          }
+        }
+      });
+    }
+
+    /* ==================== RENDER GLOSSARY ==================== */
+    function renderGlossary() {
+      const tbody = document.getElementById('glossary-body');
+      tbody.innerHTML = GLOSSARY_DATA.map(item => `
+        <tr>
+          <td style="font-weight: 800; color: var(--accent-purple);">${item.word}</td>
+          <td><span class="pos-badge">${item.pos}</span></td>
+          <td>${item.meaning}</td>
+          <td style="color: #64748b;">${item.synonym}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* ==================== ANSWER CHECKING LOGIC ==================== */
+    function updateProgress() {
+      const total = Object.keys(ANSWER_KEYS).length;
+      const answered = Object.keys(userAnswers).length;
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-text').innerText = `${pct}%`;
+    }
+
+    // MCQ Handling
+    function checkMCQ(qNum, selectedVal, btnEl) {
+      const correctVal = ANSWER_KEYS[qNum];
+      userAnswers[qNum] = selectedVal;
+      updateProgress();
+
+      const parent = btnEl.closest('.mcq-options');
+      const allBtns = parent.querySelectorAll('.option-btn');
+
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'wrong');
+        b.classList.add('disabled');
+      });
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        playSound('correct');
+        triggerMiniConfetti(btnEl);
+      } else {
+        btnEl.classList.add('wrong');
+        playSound('wrong');
+        // Highlight correct button
+        allBtns.forEach(b => {
+          if (b.innerText.trim().startsWith(correctVal)) {
+            b.classList.add('correct');
+          }
+        });
+      }
+
+      // Show Explanation
+      const expBox = document.getElementById(`exp-${qNum}`);
+      if (expBox) expBox.style.display = 'block';
+    }
+
+    // Dropdown / Select Handling
+    function checkSelect(qNum, correctVal) {
+      const selectEl = document.getElementById(`select-${qNum}`);
+      const selectedVal = selectEl.value;
+
+      if (!selectedVal) return;
+
+      userAnswers[qNum] = selectedVal;
+      updateProgress();
+
+      selectEl.classList.remove('correct', 'wrong');
+
+      if (selectedVal === correctVal) {
+        selectEl.classList.add('correct');
+        playSound('correct');
+      } else {
+        selectEl.classList.add('wrong');
+        playSound('wrong');
+      }
+
+      // Show Explanation
+      const expBox = document.getElementById(`exp-${qNum}`);
+      if (expBox) expBox.style.display = 'block';
+    }
+
+    /* ==================== LOCATION FINDER (SENTENCE LEVEL) ==================== */
+    function locateSentence(sentenceId, paraCardId) {
+      // Remove target highlight from all sentences
+      document.querySelectorAll('.sentence-span').forEach(el => {
+        el.classList.remove('located-target');
+      });
+
+      const targetSpan = document.getElementById(sentenceId);
+      const paraCard = document.getElementById(paraCardId);
+
+      if (targetSpan && paraCard) {
+        targetSpan.classList.add('located-target');
+        paraCard.classList.add('highlight-flash');
+
+        // Scroll passage pane smoothly to the sentence
+        targetSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        setTimeout(() => {
+          paraCard.classList.remove('highlight-flash');
+        }, 2000);
+      }
+    }
+
+    /* ==================== SUBMIT & CONFETTI ==================== */
+    function submitTest() {
+      let score = 0;
+      Object.keys(ANSWER_KEYS).forEach(qNum => {
+        if (userAnswers[qNum] === ANSWER_KEYS[qNum]) {
+          score++;
+        }
+      });
+
+      // Populate Modal
+      document.getElementById('modal-score-num').innerText = score;
+
+      const modalFeedback = document.getElementById('modal-feedback');
+      const modalEmoji = document.getElementById('modal-emoji');
+
+      if (score >= 12) {
+        modalEmoji.innerText = "🌟";
+        modalFeedback.innerText = "XUẤT SẮC - BẠN LÀ THIÊN TÀI IELTS!";
+      } else if (score >= 8) {
+        modalEmoji.innerText = "👏";
+        modalFeedback.innerText = "LÀM TỐT LẮM - CỐ GẮNG PHÁT HUY NHÉ!";
+      } else {
+        modalEmoji.innerText = "💪";
+        modalFeedback.innerText = "CỐ GẮNG HƠN NHÉ - HÃY ĐỌC KỸ GIẢI THÍCH!";
+      }
+
+      document.getElementById('result-modal').style.display = 'flex';
+      fireFullConfetti();
+    }
+
+    function closeModal() {
+      document.getElementById('result-modal').style.display = 'none';
+    }
+
+    // Simple Custom Canvas Confetti Generator
+    function triggerMiniConfetti(element) {
+      fireFullConfetti();
+    }
+
+    function fireFullConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#ff6b8b', '#8854c0', '#fdcb6e', '#00c9a7', '#00d26a'];
+
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 0.5) * 12 - 4,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 100
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach(p => {
+          if (p.life > 0) {
+            active = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.2; // gravity
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        if (active) requestAnimationFrame(render);
+      }
+      render();
+    }
+  </script>
+</body>
+</html>
